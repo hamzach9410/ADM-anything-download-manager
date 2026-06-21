@@ -1,0 +1,17 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy dependency requirements
+COPY apps/processing-engine/requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy processing-engine logic
+COPY apps/processing-engine/tasks ./tasks
+COPY apps/processing-engine/utils ./utils
+
+# Set environment path for importing
+ENV PYTHONPATH=/app
+
+# Execute processing worker daemon
+CMD ["python", "tasks/tasks.py"]

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="title-container">
+      <span class="logo-text">CORE DOWNLOADER</span>
+    </div>
+    <div class="status-badge">
+      <span class="status-dot" id="status-dot"></span>
+      <span class="status-text" id="status-text">OFFLINE</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div>
+    <div class="card">
+      <span class="card-label">Active Tab URL</span>
+      <p class="card-value" id="current-url">Loading URL...</p>
+    </div>
+
+    <!-- Actions -->
+    <button class="btn" id="send-btn" disabled>
+      Send to Active Queue
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    v1.0.0 Monorepo Uplink
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

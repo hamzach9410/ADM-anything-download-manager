@@ -1,0 +1,39 @@
+{
+  "name": "core-downloader-desktop",
+  "version": "1.0.0",
+  "description": "Core Downloader Desktop Client Wrapper",
+  "author": "Core Downloader Team",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.coredownloader.desktop",
+    "productName": "CoreDownloader",
+    "win": {
+      "target": "nsis",
+      "requestedExecutionLevel": "highestAvailable"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "../browser-extension/**/*"
+    ]
+  }
+}
